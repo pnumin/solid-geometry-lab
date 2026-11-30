@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"도형 놀이터 실행","type":"shell","command":"npm.cmd","args":["run","dev","--","--port","5173"],"isBackground":true,"problemMatcher":[]},{"label":"도형 놀이터 빌드","type":"shell","command":"npm.cmd","args":["run","build"],"group":"build","problemMatcher":[]}]}

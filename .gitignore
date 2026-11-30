@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.prd-source/
+.qa/
+
+# Local reference materials and generated inspection files
+tmp/
+.qa-*.png
+/*.pdf

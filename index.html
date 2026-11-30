@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f4" />
+  <meta name="description" content="중학교 [9수03-07] 다면체와 회전체의 성질을 조작하고 비교하며 관찰 근거로 설명하는 탐구실." />
+  <title>도형 놀이터 — 다면체와 회전체 탐구실</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#playground">체험 영역으로 바로 가기</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="도형 놀이터 처음으로">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 10v13L16 30 3 23V10Z" fill="#fff0e8" stroke="#c24c37" stroke-width="1.8"/><path d="m3 10 13 7 13-7M16 17v13M16 3v14" fill="none" stroke="#c24c37" stroke-width="1.5"/></svg>
+      도형 놀이터<span class="brand-dot">.</span>
+    </a>
+    <nav aria-label="주요 메뉴"><a class="nav-active" href="#playground">도형 탐구</a><a href="#revolutions">회전체 탐구</a><a href="#explain">설명하기</a><button class="help-button" id="help-open" type="button"><span data-icon="help"></span><span>사용 방법</span></button></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow"><span class="eyebrow-line"></span>중학교 수학 · [9수03-07]</p><h1 id="title">다면체와 회전체,<br class="mobile-break" /> <span>성질을 탐구하고 설명해요.</span></h1><p class="intro-copy">예상하고, 조작하고, 비교한 뒤 관찰한 근거로 도형의 성질을 설명하세요.</p></div>
+      <a class="intro-link" href="#playground">직접 탐구하기 <span data-icon="arrow-down"></span></a>
+    </section>
+    <section id="playground" class="playground" aria-labelledby="choose-title">
+      <div class="section-heading"><h2 id="choose-title"><span class="step-number">01</span> 다면체의 면은 어떻게 연결될까요?</h2><span class="small-note">원하는 도형을 골라 보세요</span></div>
+      <fieldset id="shape-options" class="shape-options" aria-label="탐구할 도형 선택"></fieldset>
+      <div class="workspace">
+        <div class="workspace-main">
+          <div class="viewer" id="viewer">
+            <div class="viewer-top"><span class="state-badge"><i></i><span id="view-state">전개도 살펴보기</span></span><span class="dimension-tag">3D EXPLORER</span></div>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive 3D SVG supports arrow keys, zoom, and reset. -->
+            <svg id="model" viewBox="0 0 800 450" role="img" aria-labelledby="model-title model-desc" tabindex="0"><title id="model-title">정육면체 전개도</title><desc id="model-desc">방향키로 회전, 더하기·빼기로 확대·축소, Home으로 시점 초기화. 접힘은 아래 슬라이더로 조절하세요.</desc><g id="model-faces"></g></svg>
+            <div class="viewer-bottom"><span class="drag-note"><span data-icon="drag"></span>드래그해서 돌려 보세요</span><fieldset class="view-actions" aria-label="시점 조절"><button id="zoom-out" class="icon-button" aria-label="축소" title="축소" type="button"><span data-icon="minus"></span></button><button id="zoom-in" class="icon-button" aria-label="확대" title="확대" type="button"><span data-icon="plus"></span></button><span class="vertical-divider"></span><button id="view-reset" class="icon-button" aria-label="시점 초기화" title="시점 초기화" type="button"><span data-icon="reset"></span></button></fieldset></div>
+          </div>
+          <div class="fold-panel">
+            <div class="fold-heading"><label for="fold"><span class="step-number">02</span> 슬라이더를 움직여 접어 보세요</label><output id="fold-value" for="fold" aria-live="off">0<span>%</span></output></div>
+            <input type="range" id="fold" min="0" max="100" value="0" step="1" aria-label="도형 접힘 정도" aria-valuetext="0퍼센트, 펼친 전개도" />
+            <div class="range-labels"><span>펼친 전개도</span><span>완성된 입체도형</span></div>
+            <div class="fold-actions"><button id="unfold" class="button secondary" type="button"><span data-icon="unfold"></span> 모두 펼치기</button><button id="close-fold" class="button primary" type="button"><span data-icon="fold"></span> 입체로 접기</button></div>
+          </div>
+        </div>
+        <aside class="inspector" aria-labelledby="solid-name">
+          <div class="inspector-heading"><span class="eyebrow">오늘의 도형</span><span class="shape-index" id="shape-index">01 / 04</span></div>
+          <div id="solid-mini" class="solid-mini" aria-hidden="true"></div>
+          <h2 id="solid-name">정육면체</h2><p class="english" id="solid-english">CUBE</p><p id="solid-description" class="solid-description"></p>
+          <fieldset class="stats" aria-label="구성 요소 강조 표시">
+            <button class="stat" id="layer-faces" type="button" aria-pressed="true"><span class="stat-symbol face-symbol"></span><span>면</span><strong id="face-count">6</strong><small>개</small></button>
+            <button class="stat" id="layer-edges" type="button" aria-pressed="false"><span class="stat-symbol edge-symbol"></span><span>모서리</span><strong id="edge-count">12</strong><small>개</small></button>
+            <button class="stat" id="layer-vertices" type="button" aria-pressed="false"><span class="stat-symbol vertex-symbol"></span><span>꼭짓점</span><strong id="vertex-count">8</strong><small>개</small></button>
+          </fieldset>
+          <p class="stats-note">눌러서 표시를 켜고 끌 수 있어요.<br />개수는 완성된 입체도형 기준이에요.</p>
+          <div class="observation"><span class="observation-label"><span data-icon="spark"></span> 여기, 주목해 보세요</span><p id="observation"></p></div>
+          <fieldset class="rotation-controls" aria-label="버튼으로 도형 회전"><span>다른 방향에서 보기</span><div><button id="rotate-left" class="icon-button" type="button" aria-label="왼쪽으로 회전"><span data-icon="left"></span></button><button id="rotate-right" class="icon-button" type="button" aria-label="오른쪽으로 회전"><span data-icon="right"></span></button><button id="rotate-up" class="icon-button" type="button" aria-label="위쪽으로 회전"><span data-icon="up"></span></button><button id="rotate-down" class="icon-button" type="button" aria-label="아래쪽으로 회전"><span data-icon="down"></span></button></div></fieldset>
+        </aside>
+      </div>
+      <p class="workbench-caption"><span data-icon="info"></span> 면에 적힌 번호를 따라가 보세요. 접어도 같은 번호는 같은 면이에요.</p>
+      <p id="announcement" class="sr-only" aria-live="polite"></p>
+    </section>
+    <section id="guide" class="guide" aria-labelledby="guide-title"><div class="guide-title"><p class="eyebrow">관찰에서 설명까지</p><h2 id="guide-title">근거를 들어 설명하세요.</h2></div><div class="guide-steps"><article><span class="guide-number">01</span><h3>성질을 예상해요</h3><p>접기와 회전 전에 결과를 예상하고<br />어떤 성질을 확인할지 정하세요.</p></article><article><span class="guide-number">02</span><h3>조작하며 확인해요</h3><p>면·회전축·단면을 비교하며<br />예상과 같은지 확인하세요.</p></article><article><span class="guide-number">03</span><h3>관찰 근거로 설명해요</h3><p>다면체와 회전체의 성질을<br />예시와 관찰 근거로 설명하세요.</p></article></div></section>
+  </main>
+  <footer class="wrap site-footer"><span>호기심을 접고 펼치는 곳, <strong>도형 놀이터</strong></span><a href="https://www.youtube.com/shorts/BmUZ8yaFT3I" target="_blank" rel="noopener noreferrer">참고 영상 · anyhomepick <span data-icon="external"></span></a><p>[9수03-07] 다면체와 회전체의 성질을 탐구하고 설명하기 · 교육부 고시 제2022-33호 수학과 교육과정, 인쇄 38~39쪽(PDF 44~45페이지).</p></footer>
+  <dialog id="help"><div class="dialog-heading"><h2>도형 놀이터 사용 방법</h2><button id="help-close" class="icon-button" aria-label="도움말 닫기" type="button"><span data-icon="close"></span></button></div><ol><li>탐구할 도형을 골라요.</li><li>슬라이더를 움직이거나 접기·펼치기 버튼을 눌러요.</li><li>도형을 드래그하거나 회전 버튼으로 다른 방향을 살펴봐요.</li><li>면·모서리·꼭짓점 버튼으로 표시를 켜고 꺼요.</li><li>회전체 탐구에서 평면을 돌리고 단면을 비교하세요.</li><li>설명하기에서 관찰 근거를 쓰고 자기 점검하세요.</li></ol><div class="keyboard-help"><strong>키보드로도 할 수 있어요</strong><p>Tab: 조작부 이동 · 슬라이더에서 방향키: 접힘 조절<br />도형 화면에서 방향키: 회전 · + / −: 확대·축소 · Home: 시점 초기화<br />Esc: 도움말 닫기</p></div></dialog>
+  <noscript><section class="wrap"><h2>도형을 움직이려면 JavaScript를 켜 주세요.</h2><p>정육면체는 면 6개·모서리 12개·꼭짓점 8개, 직육면체도 6·12·8, 삼각기둥은 5·9·6, 사각뿔은 5·8·5입니다.</p><img src="./fallback.svg" alt="정육면체의 십자 전개도와 완성된 정육면체" width="600" height="240" /></section></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
